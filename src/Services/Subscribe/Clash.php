@@ -25,7 +25,7 @@ final class Clash extends Base
             $node_custom_config = json_decode($node_raw->custom_config, true);
 
             switch ((int) $node_raw->sort) {
-                case 0:
+                case 0: // Shadowsocks
                     $plugin = $node_custom_config['plugin'] ?? '';
                     $plugin_option = $node_custom_config['plugin_option'] ?? null;
                     // Clash 特定配置
@@ -35,16 +35,16 @@ final class Clash extends Base
                         'name' => $node_raw->name,
                         'type' => 'ss',
                         'server' => $node_raw->server,
-                        'port' => (int) $user->port,
-                        'password' => $user->passwd,
-                        'cipher' => $user->method,
+                        'port' => (int) ($node_custom_config['port'] ?? $user->port),
+                        'password' => $node_custom_config['password'] ?? $user->passwd,
+                        'cipher' => $node_custom_config['cipher'] ?? $user->method,
                         'udp' => (bool) $udp,
                         'plugin' => $plugin,
                         'plugin-opts' => $plugin_option,
                     ];
 
                     break;
-                case 1:
+                case 1: // Shadowsocks2022
                     $ss_2022_port = $node_custom_config['offset_port_user'] ??
                         ($node_custom_config['offset_port_node'] ?? 443);
                     $method = $node_custom_config['method'] ?? '2022-blake3-aes-128-gcm';
@@ -72,7 +72,7 @@ final class Clash extends Base
                     ];
 
                     break;
-                case 2:
+                case 2: // TUIC
                     $tuic_port = $node_custom_config['offset_port_user'] ??
                         ($node_custom_config['offset_port_node'] ?? 443);
                     $host = $node_custom_config['host'] ?? '';

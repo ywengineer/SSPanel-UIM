@@ -51,7 +51,7 @@
                                 <label class="form-label col-3 col-form-label required">流量倍率</label>
                                 <div class="col">
                                     <input id="traffic_rate" type="text" class="form-control"
-                                           value="">
+                                           value="1">
                                 </div>
                             </div>
                             <div class="form-group mb-3 row">
@@ -59,10 +59,10 @@
                                 <div class="col">
                                     <select id="sort" class="col form-select">
                                         <option value="14">Trojan</option>
+                                        <option value="0">Shadowsocks</option>
+                                        <option value="1">Shadowsocks2022</option>
                                         <option value="11">Vmess</option>
                                         <option value="2">TUIC</option>
-                                        <option value="1">Shadowsocks2022</option>
-                                        <option value="0">Shadowsocks</option>
                                     </select>
                                 </div>
                             </div>
@@ -92,7 +92,7 @@
                                 <span class="col">启用动态流量倍率</span>
                                 <span class="col-auto">
                                     <label class="form-check form-check-single form-switch">
-                                        <input id="is_dynamic_rate" class="form-check-input" type="checkbox" checked="">
+                                        <input id="is_dynamic_rate" class="form-check-input" type="checkbox">
                                     </label>
                                 </span>
                             </div>
@@ -144,13 +144,22 @@
                             <div class="form-group mb-3 row">
                                 <label class="form-label col-3 col-form-label required">等级</label>
                                 <div class="col">
-                                    <input id="node_class" type="text" class="form-control" value="">
+                                    <input id="node_class" type="text" class="form-control" value="1">
                                 </div>
                             </div>
                             <div class="form-group mb-3 row">
                                 <label class="form-label col-3 col-form-label required">组别</label>
                                 <div class="col">
-                                    <input id="node_group" type="text" class="form-control" value="">
+                                    <select id="node_group" class="col form-select">
+                                        <option value="0" selected>公共节点</option>
+                                        <option value="1">节点分组1</option>
+                                        <option value="2">节点分组2</option>
+                                        <option value="3">节点分组3</option>
+                                        <option value="4">节点分组4</option>
+                                        <option value="5">节点分组5</option>
+                                        <option value="6">节点分组6</option>
+                                        <option value="7">节点分组7</option>
+                                    </select>
                                 </div>
                             </div>
                             <div class="hr-text">
@@ -160,21 +169,21 @@
                                 <label class="form-label col-3 col-form-label required">可用流量 (GB)</label>
                                 <div class="col">
                                     <input id="node_bandwidth_limit" type="text" class="form-control"
-                                           value="">
+                                           value="0">
                                 </div>
                             </div>
                             <div class="form-group mb-3 row">
                                 <label class="form-label col-3 col-form-label required">流量重置日</label>
                                 <div class="col">
                                     <input id="bandwidthlimit_resetday" type="text" class="form-control"
-                                           value="">
+                                           value="0">
                                 </div>
                             </div>
                             <div class="form-group mb-3 row">
                                 <label class="form-label col-3 col-form-label required">速率限制 (Mbps)</label>
                                 <div class="col">
                                     <input id="node_speedlimit" type="text" class="form-control"
-                                           value="">
+                                           value="0">
                                 </div>
                             </div>
                         </div>
@@ -191,6 +200,31 @@
         modes: ['code', 'tree'],
     };
     const editor = new JSONEditor(container, options);
+
+    $("#sort").change(function () {
+        const selectedValue = $(this).val();
+        if (selectedValue === '0') {
+            editor.set({
+                "port": 14104,
+                "cipher": "",
+                "password": "",
+                "plugin": "obfs",
+                "plugin_option": '',
+                "udp": true
+            });
+        } else if (selectedValue === '1') {
+            editor.set({
+                "offset_port_user": 443,
+                "offset_port_node": 8443,
+                "method": "2022-blake3-aes-256-gcm",
+                "server_key": "base64_encoded_key",
+                "udp": true,
+                "uot": false
+            });
+        } else {
+            editor.set({});
+        }
+    })
 
     $("#create-node").click(function () {
         $.ajax({

@@ -68,6 +68,7 @@ final class View
             'enable_kill' => $_ENV['enable_kill'],
             'enable_change_email' => $_ENV['enable_change_email'],
             'enable_r2_client_download' => $_ENV['enable_r2_client_download'],
+            'enable_web_authn' => $_ENV['enable_web_authn'],
             'jsdelivr_url' => $_ENV['jsdelivr_url'],
             'enable_telemetry' => $_ENV['enable_telemetry'] ?? true,
             // site default language

@@ -38,13 +38,13 @@ final class Subscribe
     public static function getUserNodes($user, bool $show_all_nodes = false): Collection
     {
         $query = Node::query();
-        $query->where('type', 1);
+        $query->where('type', 1); // 显示节点
 
-        if (! $show_all_nodes) {
+        if (! $show_all_nodes) { // 非管理员用户，只显示等级小于等于自己创建的节点
             $query->where('node_class', '<=', $user->class);
         }
 
-        if (! $user->is_admin) {
+        if (! $user->is_admin) { // 非管理员用户，只显示自己创建的节点
             $group = ($user->node_group !== 0 ? [0, $user->node_group] : [0]);
             $query->whereIn('node_group', $group);
         }

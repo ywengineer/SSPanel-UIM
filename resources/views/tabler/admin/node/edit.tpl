@@ -162,7 +162,16 @@
                             <div class="form-group mb-3 row">
                                 <label class="form-label col-3 col-form-label">组别</label>
                                 <div class="col">
-                                    <input id="node_group" type="text" class="form-control" value="{$node->node_group}">
+                                    <select id="node_group" class="col form-select">
+                                        <option value="0" {if $node->node_group === 0}selected{/if}>公共节点</option>
+                                        <option value="1" {if $node->node_group === 1}selected{/if}>节点分组1</option>
+                                        <option value="2" {if $node->node_group === 2}selected{/if}>节点分组2</option>
+                                        <option value="4" {if $node->node_group === 3}selected{/if}>节点分组3</option>
+                                        <option value="6" {if $node->node_group === 4}selected{/if}>节点分组4</option>
+                                        <option value="7" {if $node->node_group === 5}selected{/if}>节点分组5</option>
+                                        <option value="8" {if $node->node_group === 6}selected{/if}>节点分组6</option>
+                                        <option value="11" {if $node->node_group === 7}selected{/if}>节点分组7</option>
+                                    </select>
                                 </div>
                             </div>
                             <div class="hr-text">

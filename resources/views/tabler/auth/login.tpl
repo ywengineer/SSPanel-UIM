@@ -53,15 +53,19 @@
                              }'>
                         登录
                     </button>
+                    {if $config['enable_web_authn']}
                     <button class="btn btn-primary w-100" id="webauthnLogin">
                         使用WebAuthn登录
                     </button>
+                    {/if}
                 </div>
             </div>
         </div>
+        {if $public_setting['reg_mode'] !== 'close'}
         <div class="text-center text-secondary mt-3">
             还没有账户？ <a href="/auth/register" tabindex="-1">点击注册</a>
         </div>
+        {/if}
     </div>
 </div>
 
